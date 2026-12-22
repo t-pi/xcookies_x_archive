@@ -1,0 +1,76 @@
+:root { font-family: system-ui, -apple-system, sans-serif; color: #292524; background: #fffaf3; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: #b42318; color: white; padding: 1.25rem 1rem; }
+header h1, header p { margin: 0; }
+header p { margin-top: .25rem; opacity: .9; }
+.app-version { max-width:1100px; margin:.5rem auto 1.5rem; padding:0 1rem; color:#78716c; font-size:.78rem; text-align:right; }
+main { max-width: 1100px; margin: auto; padding: 1rem; display: grid; gap: 1.5rem; }
+.toolbar { display:flex; justify-content:space-between; align-items:center; gap:.5rem; }
+button { border:0; border-radius:.5rem; padding:.65rem .8rem; background:#b42318; color:white; font-weight:700; cursor:pointer; }
+button.secondary { background:#e7e5e4; color:#292524; }
+button:disabled { opacity:.35; }
+.recipe-list { display:grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap:.75rem; }
+.recipe-card { background:white; border:1px solid #e7e5e4; border-radius:.75rem; padding:.8rem; }
+.recipe-card h3 { margin:.1rem 0 .8rem; }
+.recipe-card h3 a { color: inherit; }
+.recipe-card h3 a:hover { color:#b42318; }
+.recipe-page { display:block; max-width:800px; background:white; border-radius:.75rem; }
+.recipe-page h1, .recipe-page h2, .recipe-page h3 { color:#292524; }
+.recipe-page ul, .recipe-page ol { padding-left:1.5rem; }
+header a { color:white; }
+.stepper { display:grid; grid-template-columns:2.5rem 1fr 2.5rem; align-items:center; text-align:center; }
+.batch-count { font-size:2rem; font-weight:800; line-height:1; color:#78716c; }
+.batch-count.level-1 { color:#f59e0b; }
+.batch-count.level-2 { color:#84cc16; }
+.batch-count.level-3 { color:#22c55e; }
+.batch-count.level-4 { color:#16a34a; }
+.batch-progress { display:grid; grid-template-columns:repeat(4,1fr); gap:.25rem; height:.55rem; margin-top:.65rem; }
+.batch-progress span { background:#e7e5e4; border-radius:999px; transition:background-color .2s ease, transform .2s ease; }
+.batch-progress.level-1 span:nth-child(-n+1) { background:#f59e0b; }
+.batch-progress.level-2 span:nth-child(-n+2) { background:#84cc16; }
+.batch-progress.level-3 span:nth-child(-n+3) { background:#22c55e; }
+.batch-progress.level-4 span { background:#16a34a; }
+.batch-progress.level-2 span:nth-child(-n+2),
+.batch-progress.level-3 span,
+.batch-progress.level-4 span { transform:scaleY(1.15); }
+.batch-progress-label { min-height:1.1rem; margin-top:.25rem; text-align:center; font-size:.78rem; color:#78716c; }
+.tag-filter { margin:.35rem 0; }
+.shopping-tag { background:white; border-radius:.75rem; border:1px solid #e7e5e4; padding:.5rem .8rem; margin:.5rem 0; }
+.shopping-row { display:grid; grid-template-columns:auto 1fr auto; gap:.5rem; align-items:center; padding:.65rem 0; border-bottom:1px solid #f5f5f4; }
+.shopping-row.checked span { text-decoration: line-through; opacity:.55; }
+.shopping-row .amount { white-space:nowrap; }
+.shopping-row input[type=number] { width:5.5rem; }
+.shopping-row .note { grid-column:2 / -1; color:#78716c; }
+.recipe-origin { color:#78716c; white-space:nowrap; }
+.print-content { display:none; }
+dialog { border:0; border-radius:.75rem; max-width:min(620px,92vw); }
+dialog form { display:grid; gap:.8rem; }
+dialog label { display:grid; gap:.35rem; }
+textarea, input { font:inherit; }
+textarea { width:100%; }
+.dialog-actions { display:flex; justify-content:flex-end; gap:.5rem; }
+@media (min-width: 850px) { main { grid-template-columns:minmax(300px,.8fr) 1.2fr; } }
+@media print {
+  header, #recipe-list, .toolbar button, .tag-filter, #reset-button, #import-button, .app-version { display:none !important; }
+  main { display:none !important; }
+  body { background:white; }
+  .print-content {
+    display:block;
+    font-family:system-ui, sans-serif;
+    font-size:11pt;
+    color:#000;
+  }
+  .print-content h1 { margin:0 0 .5rem; font-size:22pt; }
+  .print-content h2 { margin:.65rem 0 .35rem; font-size:13pt; }
+  .print-recipes { margin-bottom:.7rem; }
+  .print-recipes div { font-size:10pt; }
+  .print-recipes span { color:#777; }
+  .print-category { break-inside:auto; margin-top:.5rem; }
+  .print-category h2 { border-bottom:1px solid #bbb; }
+  .print-item { display:grid; grid-template-columns:1fr auto; gap:.15rem .5rem; padding:.18rem 0; break-inside:avoid; }
+  .print-name { font-size:14pt; font-weight:750; }
+  .print-specifier { color:#777; font-size:10pt; font-weight:400; }
+  .print-amount { font-size:16pt; font-weight:800; align-self:start; }
+  .print-source { grid-column:1 / -1; color:#999; font-size:8pt; }
+}
