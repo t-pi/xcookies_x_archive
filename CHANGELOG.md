@@ -7,7 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-No unreleased changes.
+### Changed
+
+- GitHub Pages workflow checkout explicitly targets `main`, fetches full history, and uses current Node.js/Actions runtimes.
 
 ## [1.0.0] - 2026-12-22
 

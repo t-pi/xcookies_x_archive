@@ -100,7 +100,7 @@ After pushing `main`:
 3. Set **Source** to **GitHub Actions**.
 4. Run or wait for **Deploy GitHub Pages** under **Actions**.
 
-The workflow uses Node.js 20, `npm ci`, `npm run build`, and the GitHub Pages
+The workflow uses Node.js 24, `npm ci`, `npm run build`, and the GitHub Pages
 artifact/deploy actions. If the repository or GitHub account is renamed, update
 the `base` setting in `vite.config.js`.
 
